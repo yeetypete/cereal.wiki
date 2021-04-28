@@ -1,10 +1,10 @@
 Welcome to the cereal wiki!
 
-## What Is Cereal?
+# What Is Cereal?
 
 Cereal is a lightweight serial terminal and plotter built with the Qt platform.
 
-# Commands
+## Commands
 
 `connect` : opens serial connection on currently selected port
 
