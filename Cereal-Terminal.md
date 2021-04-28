@@ -2,10 +2,10 @@ The cereal terminal allows control of the serial monitor/plotter via a terminal 
 
 ## Commands
 
-connect : opens serial connection on currently selected port
+`connect` : opens serial connection on currently selected port
 
-disconnect : closes current serial connection
+`disconnect` or `dc` : closes current serial connection
 
-baud [baudrate] : sets baudrate to [baudrate]
+`baud [baudrate]` : sets baudrate to `[baudrate]`
 
-send [message] : writes [message] to serial connection
+`send [message]` : writes `[message]` to serial connection
