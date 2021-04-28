@@ -89,6 +89,7 @@ Console::Console(QWidget *parent) :
   setPalette(p);
   insertPlainText("cereal > ");
   min_pos = textCursor().position();
+}
 ```
 
 ### Methods
