@@ -2,8 +2,6 @@
 
 The MainWindow class is a subclass of the Qt::QMainWindow class, which acts as the base template for the application.
 
-### MainWindow 
-
 To begin, we define each of MainWindow's objects, assigning them to the function pointers defined in `mainwindow.h`.
 ```c++
 MainWindow::MainWindow(QWidget *parent) :
@@ -73,3 +71,75 @@ void MainWindow::showPlotter(); // unhide serial plotter
 void MainWindow::runCommand(QString command); // runs user command from cereal terminal
 ```
 
+## Console
+
+The Console class is the base for both the cereal terminal and the serial monitor, and handles displaying text as well as allowing users to input commands via text.
+
+To begin, we construct our console object, which is essentially a QPlainTextEdit object. We then configure the document and color palette and insert the cereal terminal prompt.
+
+```c++
+Console::Console(QWidget *parent) :
+  QPlainTextEdit(parent) {
+  document()->setMaximumBlockCount(100);
+  QPalette p = palette();
+  p.setColor(QPalette::Base, Qt::black);
+  p.setColor(QPalette::Text, Qt::white);
+  p.setColor(QPalette::Highlight, Qt::white);
+  p.setColor(QPalette::HighlightedText, Qt::black);
+  setPalette(p);
+  insertPlainText("cereal > ");
+  min_pos = textCursor().position();
+```
+
+### Methods
+
+```c++
+void Console::putData(const QByteArray &data); // Displays data from serial port to console window
+void Console::keyPressEvent(QKeyEvent *e); // Handles user keypresses (displaying entered text, sending commands to MainWindow)
+void Console::mouseMoveEvent(QMouseEvent *e); // Handles user mouse selection (highlighting text, moving text cursor)
+void Console::commandOutput(QString result); // Displays output of entered command
+```
+
+## SettingsDialog
+
+The SettingsDialog is a UI element where the settings for the serial connection can be modified.
+
+We initialize the SettingsDialog by connecting the various UI buttons to their respective methods, populating the available serial port options, and updating the current settings.
+```c++
+SettingsDialog::SettingsDialog(QWidget *parent) :
+  QDialog(parent),
+  m_ui(new Ui::SettingsDialog),
+  m_intValidator(new QIntValidator(0, 4000000, this)) {
+  m_ui->setupUi(this);
+
+  m_ui->baudRateBox->setInsertPolicy(QComboBox::NoInsert);
+
+  connect(m_ui->applyButton, &QPushButton::clicked,
+          this, &SettingsDialog::apply);
+  connect(m_ui->serialPortInfoListBox, QOverload<int>::of(&QComboBox::currentIndexChanged),
+          this, &SettingsDialog::showPortInfo);
+  connect(m_ui->baudRateBox,  QOverload<int>::of(&QComboBox::currentIndexChanged),
+          this, &SettingsDialog::checkCustomBaudRatePolicy);
+  connect(m_ui->serialPortInfoListBox, QOverload<int>::of(&QComboBox::currentIndexChanged),
+          this, &SettingsDialog::checkCustomDevicePathPolicy);
+
+  fillPortsParameters();
+  fillPortsInfo();
+
+  updateSettings();
+}
+```
+
+### Methods
+
+```c++
+SettingsDialog::Settings SettingsDialog::settings() const; // Returns a pointer to the currently selected settings
+void SettingsDialog::showPortInfo(int idx); // Displays available information on the selected serial port
+void SettingsDialog::apply(); // Updates current settings
+void SettingsDialog::checkCustomBaudRatePolicy(int idx); // Checks if custom baudrate is within valid range
+void SettingsDialog::checkCustomDevicePathPolicy(int idx); // Checks if custom port path is valid
+void SettingsDialog::fillPortsParameters(); // Populates option boxes in UI
+void SettingsDialog::fillPortsInfo(); // Populates port information fields
+void SettingsDialog::updateSettings(); // Sets current settings values to user-selected values
+void SettingsDialog::setBaud(int baud); // Sets baudrate to value entered via terminal
+```
