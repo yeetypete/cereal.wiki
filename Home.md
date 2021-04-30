@@ -22,7 +22,7 @@ A demo video can be found here: https://youtu.be/ZQ4cc2fASzA
 
 `save` [log.txt] : saves the raw serial data to the textfile `log.txt`
 
-### Charts Commands
+### Chart Commands
 
 `tdomain` : sets the current x-axis domain to the time domain with units of milliseconds. **NOTE:** this command is not yet supported in `cereal`.
 
