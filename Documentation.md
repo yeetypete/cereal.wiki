@@ -146,6 +146,51 @@ void SettingsDialog::setBaud(int baud); // Sets baudrate to value entered via te
 ```
 ## Chart Class
 
-The Chart class handles the display and the processing of incoming serial data. The Chart class inherits a 
+The Chart class handles the display and the processing of incoming serial data. The Chart class inherits the `QChart` class, which manages the graphical representation of charts. The Chart object is constructed by initializing the inherited `QChart` with the type `Qchart::ChartTypeCartesian`. The full constructor is shown below:
+
+```c++
+Chart::Chart(QGraphicsItem *parent, Qt::WindowFlags wFlags):
+  QChart(QChart::ChartTypeCartesian, parent, wFlags),
+  m_timeDomain(true),
+  m_autoYScaling(true),
+  m_axisYSymmetric(false),
+  m_axisYSmooth(false),
+  m_axisYSmooth_mult(DEFAULT_SMOOTH),
+  m_axisX(new QValueAxis()),
+  m_axisY(new QValueAxis()),
+  m_newlines(0),
+  m_data_recieved(false),
+  m_delimiters{"\t", ";", ",", " "} {
+
+  addAxis(m_axisX, Qt::AlignBottom);
+  addAxis(m_axisY, Qt::AlignLeft);
+
+  m_axisX->setTickCount(DEFAULT_X_TICKS);
+  m_axisY->setTickCount(DEFAULT_Y_TICKS);
+  m_axisX->setRange(0, TDOMAIN_RANGE);
+  m_axisY->setRange(-DEFAULT_Y_RANGE, DEFAULT_Y_RANGE);
+
+  legend()->setVisible(true);
+  legend()->setAlignment(Qt::AlignTop);
+  legend()->attachToChart();
+}
+```
+
+Various setting such as the x-axis and y-axis ranges, tick counts, the legend alignment and visibility, and other chart properties are initialized to their default states. 
 
 ### Methods
+
+```c++
+  void plotSerialSignals(QString);
+  void dynamicAddSeries(int);
+  void autoScrollX(qreal);
+  void autoScaleY(qreal);
+  void eraseNotDisplayed();
+  void dynamicAxisX(qreal);
+  void clearChart();
+  void setTimeDomain();
+  void setSampleDomain();
+  void setXRange(qreal);
+  void setYRange(qreal, qreal);
+  bool rename(QString, QString);
+```
