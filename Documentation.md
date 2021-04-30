@@ -181,16 +181,16 @@ Various setting such as the x-axis and y-axis ranges, tick counts, the legend al
 ### Methods
 
 ```c++
-  void plotSerialSignals(QString);
-  void dynamicAddSeries(int);
-  void autoScrollX(qreal);
-  void autoScaleY(qreal);
-  void eraseNotDisplayed();
-  void dynamicAxisX(qreal);
-  void clearChart();
-  void setTimeDomain();
-  void setSampleDomain();
-  void setXRange(qreal);
-  void setYRange(qreal, qreal);
-  bool rename(QString, QString);
+void plotSerialSignals(QString);
+void dynamicAddSeries(int);
+void autoScrollX(qreal);
+void autoScaleY(qreal);
+void eraseNotDisplayed();
+void dynamicAxisX(qreal);
+void clearChart();
+void setTimeDomain();
+void setSampleDomain();
+void setXRange(qreal);
+void setYRange(qreal, qreal);
+bool rename(QString, QString);
 ```
