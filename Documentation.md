@@ -146,7 +146,9 @@ void SettingsDialog::setBaud(int baud); // Sets baudrate to value entered via te
 ```
 ## Chart Class
 
-The Chart class handles the display and the processing of incoming serial data. The Chart class inherits the `QChart` class, which manages the graphical representation of charts. The Chart object is constructed by initializing the inherited `QChart` with the type `Qchart::ChartTypeCartesian`. The full constructor is shown below:
+The Chart class handles the display and the processing of incoming serial data. The Chart class inherits the `QChart` class, which manages the graphical representation of charts. The Chart class contains a vector of `SerialSignal` objects which each define an incoming serial signal. The `SerialSignal` objects are dynamically created upon receiving a new signal over the serial connection.
+
+The Chart object is constructed by initializing the inherited `QChart` with the type `Qchart::ChartTypeCartesian`. The full constructor is shown below:
 
 ```c++
 Chart::Chart(QGraphicsItem *parent, Qt::WindowFlags wFlags):
@@ -176,7 +178,7 @@ Chart::Chart(QGraphicsItem *parent, Qt::WindowFlags wFlags):
 }
 ```
 
-Various setting such as the x-axis and y-axis ranges, tick counts, the legend alignment and visibility, and other chart properties are initialized to their default states. 
+Various setting such as the x-axis and y-axis ranges, tick counts, the legend alignment and visibility, and other chart properties are initialized to their default states.
 
 ### Methods
 
