@@ -31,10 +31,18 @@ A demo video can be found here: https://youtu.be/ZQ4cc2fASzA
 
 `xrange [range]` : sets the range for the x-axis in units of milliseconds or samples. Omitting `[range]` will apply the default range of 5000 milliseconds or 100 samples depending on the x-axis domain.
 
-`yrange y_min y_max` : sets the minimum and maximum y-axis values.
+`yrange [y_min y_max]` : sets the minimum and maximum y-axis values to `y_min` and `y_max` respectively.
 
 `yrange manual` : sets the y-axis to manual mode. The y-axis will no longer be automatically adjusted to fit the visible serial data in the chart window.
 
 `yrange auto` : sets the y-axis to auto mode. The y-axis will be automatically adjusted to fit the serial data using an instantaneous adjustment strategy.
 
-`yrange smooth` : sets the 
+`yrange smooth [multiplier]` : sets the y-axis to smooth mode with a `[multiplier]` of 1. If no multiplier is provided, the default multiplier of 1 is applied. In smoothing mode, the y-axis gradually shrinks to fit the bounds of the visible serial data.
+
+`yrange nsmooth` : disables y-axis smoothing.
+
+`yrange mirror` : mirrors the y-axis range about zero.
+
+`yrange nmirror` : disables y-axis mirroring.
+
+`rename [current_name new_name]` : renames a signal from its current name to a new name in the chart legend. The use of whitespace characters in the name is currently not supported.
