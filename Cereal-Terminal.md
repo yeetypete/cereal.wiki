@@ -1,23 +1,44 @@
 The cereal terminal allows control of the serial monitor/plotter via a classic terminal interface. 
 
-## Commands
+### Serial Commands
 
-`connect` or `c` : opens serial connection on currently selected port
+The following commands allow the user to configure the serial port and perform other general serial connectivity operations in the terminal.
 
-`disconnect` or `dc` : closes current serial connection
+`connect` : opens a serial connection on the currently selected port.
 
-`baud [baudrate]` : sets baudrate to `[baudrate]`
+`disconnect` : closes the current serial connection.
 
-`send [message]` : writes `[message]` to serial connection
+`baud [baudrate]` : sets baudrate to `[baudrate]`.
 
-`clear` : clears terminal window
+`send [message]` : writes `[message]` to the current serial connection.
 
-`save [filename]` : saves data in serial monitor to file `[filename]`
+`clear` : clears the terminal window.
 
-`xrange [range]` : sets x-axis display range to [range]
+`save` [log.txt] : saves the raw serial data to the textfile `log.txt`
 
-`yrange [lower] [upper]` : sets y-axis display range to [lower]:[upper]
+### Chart Commands
 
-`yrange [flags]` : set y-axis display flag to `[flag]` Flags: `auto`,`manual`,`mirror`,`nmirror`,`smooth [delay]`,`nsmooth`
+The chart commands enable the user to customize the chart view in real-time.
 
-`rename [signal] [name]` : renames signal [signal] to [name] 
+`tdomain` : sets the current x-axis domain to the time domain with units of milliseconds. **NOTE:** this command is not yet supported in `cereal`.
+
+
+`xdomain` : sets the current x-axis domain to the sample domain with units of samples. **NOTE:** this command is not yet supported in `cereal`.
+
+`xrange [range]` : sets the range for the x-axis in units of milliseconds or samples. Omitting `[range]` will apply the default range of 5000 milliseconds or 100 samples depending on the x-axis domain.
+
+`yrange [lower] [upper]` : sets y-axis display range to `[lower]:[upper]`.
+
+`yrange manual` : sets the y-axis to manual mode. The y-axis will no longer be automatically adjusted to fit the visible serial data in the chart window.
+
+`yrange auto` : sets the y-axis to auto mode. The y-axis will be automatically adjusted to fit the serial data using an instantaneous adjustment strategy.
+
+`yrange smooth [multiplier]` : sets the y-axis to smooth mode with a `[multiplier]` of 1. If no multiplier is provided, the default multiplier of 1 is applied. In smoothing mode, the y-axis gradually shrinks to fit the bounds of the visible serial data.
+
+`yrange nsmooth` : disables y-axis smoothing.
+
+`yrange mirror` : mirrors the y-axis range about zero.
+
+`yrange nmirror` : disables y-axis mirroring.
+
+`rename [current_name new_name]` : renames a signal from its current name to a new name in the chart legend. The use of whitespace characters in the name is currently not supported.
