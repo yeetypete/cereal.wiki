@@ -144,7 +144,8 @@ void SettingsDialog::fillPortsInfo(); // Populates port information fields
 void SettingsDialog::updateSettings(); // Sets current settings values to user-selected values
 void SettingsDialog::setBaud(int baud); // Sets baudrate to value entered via terminal
 ```
-## Charts Class
+## Chart Class
+
+The Chart class handles the display and the processing of incoming serial data. The Chart class inherits a 
 
 ### Methods
-
