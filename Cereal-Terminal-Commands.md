@@ -14,7 +14,7 @@ The following commands allow the user to configure the serial port and perform o
 
 `clear` : clears the terminal window.
 
-`save [log0.txt]` : saves the raw serial data to the textfile `log.txt`
+`save [log.txt]` : saves the raw serial data to the textfile `log.txt`
 
 ### Chart Commands
 
